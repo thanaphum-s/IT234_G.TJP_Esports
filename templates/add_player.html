@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มนักแข่งทีมชาติไทย | Esports Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Prompt', sans-serif; background-color: #060913; }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(16, 24, 40, 0.85) 0%, rgba(10, 16, 28, 0.95) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex items-center justify-center py-12 px-4">
+
+    <div class="max-w-md w-full glass-card p-8 rounded-3xl shadow-2xl space-y-6">
+        <div>
+            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">PUBG THAI CREATE</span>
+            <h2 class="text-2xl font-extrabold text-white mt-3">➕ เพิ่มโปรเพลเยอร์ใหม่</h2>
+            <p class="text-xs text-slate-400 mt-1">เพิ่มข้อมูลโปรเพลเยอร์ PUBG PC สังกัดทีมไทยลงในฐานข้อมูล</p>
+        </div>
+
+        <form method="POST" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Nickname (ชื่อในเกม)</label>
+                <input type="text" name="nickname" required placeholder="เช่น Belmoth, Jacob, Nourinz" class="w-full bg-[#070b16] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 transition-all">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">ชื่อจริง - นามสกุล</label>
+                <input type="text" name="real_name" required placeholder="เช่น Chonchanok Chankasame" class="w-full bg-[#070b16] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 transition-all">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">ตำแหน่ง (Role)</label>
+                <input type="text" name="role" required placeholder="เช่น Fragger, IGL, Scout, Attacker" class="w-full bg-[#070b16] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 transition-all">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">สังกัดทีมไทย (Foreign Key: team_id)</label>
+                <select name="team_id" required class="w-full bg-[#070b16] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 transition-all">
+                    {% for t in teams %}
+                    <option value="{{ t.team_id }}">{{ t.team_name }} ({{ t.country }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between border-t border-slate-800/80">
+                <a href="/players" class="text-xs font-bold text-slate-400 hover:text-white transition-all">← ยกเลิก</a>
+                <button type="submit" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition-all shadow-lg shadow-amber-500/20">
+                    บันทึกข้อมูล
+                </button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
